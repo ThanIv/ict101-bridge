@@ -1,0 +1,91 @@
+---
+id: crs1mdl1lsn11
+title: Lesson 11 Light-Activated LED
+slug: /crs1mdl1lsn11
+---
+
+## 🎯 Objective
+Turn on LED based on ambient light level.
+
+---
+
+## 🧠 Concepts Covered
+
+### C++ Concepts
+- if-else statements – Execute different actions based on conditions
+- Comparison – Use relational operators like `>` and `<`
+
+### Arduino Concepts
+- Analog input – Read values from LDR
+- Conditional logic – Trigger output based on sensor input
+
+---
+
+## 🔩 Components Required
+- Arduino Uno board
+- LDR (Light Dependent Resistor)
+- 10kΩ Resistor
+- LED
+- Jumper wires
+- Breadboard
+- USB cable for programming
+
+---
+
+## 🔌 Circuit Diagram Note
+Connect the LDR in a voltage divider with the resistor. Connect the midpoint to A0. Connect the LED to pin 13 via a resistor.
+
+---
+
+## 💻 Code Example
+
+```cpp
+int ldrPin = A0;
+int ledPin = 13;
+int threshold = 500;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int lightLevel = analogRead(ldrPin);
+  Serial.println(lightLevel);
+
+  if (lightLevel < threshold) {
+    digitalWrite(ledPin, HIGH);  // Turn LED on
+  } else {
+    digitalWrite(ledPin, LOW);   // Turn LED off
+  }
+
+  delay(500);
+}
+```
+
+---
+
+## 🧾 Code Explanation
+- `analogRead(ldrPin)` reads light level
+- Threshold is used to decide on/off
+- `if (lightLevel < threshold)` turns on LED in darkness
+- Serial Monitor logs the sensor data
+
+---
+
+## 🎥 Video Tutorial
+📁 **File:** `light_activated_led.mp4`
+
+---
+
+## 🛠️ Instructions
+1. Set up voltage divider using LDR and resistor
+2. Connect output to A0 and LED to pin 13
+3. Upload the code
+4. Observe LED turning on/off based on light
+
+---
+
+## 🔁 Reflection
+- What happens if you change the threshold value?
+- Try testing with different lighting conditions

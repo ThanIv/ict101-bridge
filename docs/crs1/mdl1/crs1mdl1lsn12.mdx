@@ -1,0 +1,91 @@
+---
+id: crs1mdl1lsn12
+title: Lesson 12 Analog Sensor Dashboard
+slug: /crs1mdl1lsn12
+---
+
+## 🎯 Objective
+Monitor multiple analog sensors and display readings for tracking or debugging.
+
+---
+
+## 🧠 Concepts Covered
+
+### C++ Concepts
+- Variables – Store sensor data
+- Arrays – Manage multiple sensor inputs
+- Serial.print() – Display values in Serial Monitor
+
+### Arduino Concepts
+- Multiple analogRead() – Read multiple analog pins
+- Visualization – Monitor data output for analysis
+
+---
+
+## 🔩 Components Required
+- Arduino Uno board
+- LDR (Light Sensor)
+- Potentiometer
+- Temperature sensor (e.g., LM35)
+- Jumper wires
+- Breadboard
+- USB cable for programming
+
+---
+
+## 🔌 Circuit Diagram Note
+- Connect each sensor to a separate analog pin (e.g., A0, A1, A2).  
+- Use common ground and 5V power rails on the breadboard.
+
+---
+
+## 💻 Code Example
+
+```cpp
+int sensorPins[] = {A0, A1, A2};
+int sensorValues[3];
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  for (int i = 0; i < 3; i++) {
+    sensorValues[i] = analogRead(sensorPins[i]);
+    Serial.print("Sensor ");
+    Serial.print(i);
+    Serial.print(": ");
+    Serial.print(sensorValues[i]);
+    Serial.print("  ");
+  }
+  Serial.println();
+  delay(1000);
+}
+```
+
+---
+
+## 🧾 Code Explanation
+- `sensorPins[]` stores analog pin numbers
+- Loop reads all sensor values
+- `Serial.print()` displays values in rows
+- `delay(1000)` updates every second
+
+---
+
+## 🎥 Video Tutorial
+📁 **File:** `analog_sensor_dashboard.mp4`
+
+---
+
+## 🛠️ Instructions
+1. Connect LDR to A0, potentiometer to A1, and temperature sensor to A2
+2. Upload the code
+3. Open Serial Monitor
+4. Watch all readings printed together every second
+
+---
+
+## 🔁 Reflection
+- What happens when you adjust the potentiometer?
+- How do LDR and temp readings vary?

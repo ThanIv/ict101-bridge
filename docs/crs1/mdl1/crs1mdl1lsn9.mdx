@@ -1,0 +1,97 @@
+---
+id: crs1mdl1lsn9
+title: Lesson 9 Ultrasonic Distance Sensor
+slug: /crs1mdl1lsn9
+---
+
+## 🎯 Objective
+Measure distance using ultrasonic waves.
+
+---
+
+## 🧠 Concepts Covered
+
+### C++ Concepts
+- Functions – Organize code into reusable blocks
+- Conditionals – Make decisions using `if` statements
+
+### Arduino Concepts
+- pulseIn() – Measures duration of a pulse
+- digital I/O – Send and receive digital signals
+
+---
+
+## 🔩 Components Required
+- Arduino Uno board
+- HC-SR04 Ultrasonic Distance Sensor
+- Jumper wires
+- Breadboard (optional)
+- USB cable for programming
+
+---
+
+## 🔌 Circuit Diagram Note
+> Connect the HC-SR04 sensor:
+> - VCC to 5V
+> - GND to GND
+> - TRIG to pin 10
+> - ECHO to pin 9
+
+---
+
+## 💻 Code Example
+
+```cpp
+const int trigPin = 10;
+const int echoPin = 9;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+}
+
+void loop() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  long duration = pulseIn(echoPin, HIGH);
+  float distance = duration * 0.034 / 2;
+
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+  delay(500);
+}
+```
+
+---
+
+## 🧾 Code Explanation
+- `pulseIn()` measures the echo duration
+- Distance is calculated using the speed of sound
+- `distance = duration * 0.034 / 2` converts time to centimeters
+- Uses `Serial.print()` to display the distance
+
+---
+
+## 🎥 Video Tutorial
+📁 **File:** `ultrasonic_distance_sensor.mp4`
+
+---
+
+## 🛠️ Instructions
+1. Connect the HC-SR04 to the Arduino as per the diagram
+2. Upload the code in Arduino IDE
+3. Open the Serial Monitor to view distance readings
+4. Move your hand or an object to test the sensor
+
+---
+
+## 🔁 Reflection
+- How does the sensor behave with different surfaces?
+- Try modifying the delay to refresh readings faster or slower.

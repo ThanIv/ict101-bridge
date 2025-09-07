@@ -1,0 +1,89 @@
+---
+id: crs1mdl1lsn7
+title: Lesson 7 Thermometer with LM35
+slug: /crs1mdl1lsn7
+---
+
+## 🎯 Objective
+Read and convert temperature to °C using sensor data and formula.
+
+---
+
+## 🧠 Concepts Covered
+### C++ Concepts
+- Arithmetic operations – Used to calculate temperature values
+- float – Handles decimal values in computation
+
+
+### Arduino Concepts
+- `AnalogRead()` – Reads voltage from analog pins
+- Conversion formulas – Transforms voltage to Celsius using math
+
+---
+
+## 🔩 Components Required
+- Arduino Uno board
+- LM35 temperature sensor
+- LCD display (optional) or Serial Monitor
+- Jumper wires
+- Breadboard (optional)
+- USB cable for programming
+
+---
+
+## 🔌 Circuit Diagram Note
+Connect the LM35 temperature sensor:
+- VCC to 5V
+- GND to GND
+- Output to A0 (Analog pin 0) Use either a Serial Monitor or LCD to display the result.
+
+---
+
+## 💻 Code Example
+
+```cpp
+int sensorPin = A0;
+float sensorValue;
+float temperatureC;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  sensorValue = analogRead(sensorPin);
+  float voltage = sensorValue * (5.0 / 1023.0);
+  temperatureC = voltage * 100;
+
+  Serial.print("Temp: ");
+  Serial.print(temperatureC);
+  Serial.println(" °C");
+
+  delay(1000);
+}
+```
+
+---
+
+## 🧾 Code Explanation
+- `analogRead(sensorPin)` → Reads analog voltage from LM35
+- voltage = sensorValue * (5.0 / 1023.0) → Converts sensor value to voltage
+- temperatureC = voltage * 100 → Converts voltage to temperature in °C float used for decimal accuracy
+- `Serial.print()` shows the result in Serial Monitor
+
+---
+
+## 🎥 Video Tutorial
+📁 File: thermometer_lm35.mp4
+
+## 🛠️ Instructions
+1. Connect LM35 to Arduino using proper pins
+2. Upload the code via Arduino IDE
+3. Open Serial Monitor (or LCD if used)
+4. Observe the temperature displayed in °C
+
+---
+
+🔁 Reflection
+- How stable are your readings?
+- What happens if the environment gets colder or hotter?

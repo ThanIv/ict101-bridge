@@ -1,0 +1,101 @@
+---
+id: crs1mdl1lsn2
+title: Lesson 2 Introduction to Arduino
+slug: /crs1mdl1lsn2
+---
+
+import ImageWithCaption from '@site/src/components/ImageWithCaption';
+import YouTube from '@site/src/components/YouTube';
+
+### 🧠 What is Arduino?
+Arduino is a combination of hardware and software that provides a foundation for building and programming electronics or smart devices.
+
+It includes:
+- Microcontrollers
+- Sensors
+- A development environment (IDE) that allows users to design, test, and run electronic programs.
+
+<ImageWithCaption
+  src="/img/doc/course1/lesson2/board-example.JPG"
+  caption="Board Example"
+  scale={1.3}
+/>
+
+<ImageWithCaption
+  src="/img/doc/course1/lesson2/ide-example.png"
+  caption="Arduino IDE"
+  scale={1.3}
+/>
+
+<YouTube videoId="SJ5LvcIEi8Y" title="My Arduino Demo" />
+
+---
+
+### 💡 Why Choose Arduino?
+- 🟦 Beginner-Friendly – Easy to learn, even without experience
+- 💻 Open Source – Free software and hardware blueprints
+- 🔌 Plug-and-Play – Connect with USB easily
+- 📚 Large Community – Many tutorials and active support
+- 🛠 Flexible Projects – From simple LED lights to robots and IoT
+
+---
+
+### 🖥 Introduction to Arduino Software (IDE)
+The Arduino IDE makes it simple to write and upload code to your Arduino board, even without an internet connection.
+
+#### Steps:
+- Download and install the Arduino IDE
+- Connect your Arduino board to your computer
+- Open the Arduino IDE
+
+The IDE connects your computer to the Arduino board so you can send code to it Programs written in the IDE are called sketches.
+
+---
+### 🔌 Introduction to Arduino Board – Key Parts
+
+<ImageWithCaption
+  src="/img/doc/course1/lesson2/board-anatomy.png"
+  caption="Atom Structure"
+  scale={1.3}
+/>
+
+1. Microcontroller – The "brain" of the Arduino that runs the code (a tiny computer).
+2. USB Port – Connects the board to the computer.
+3. USB to Serial Chip – Converts USB signals to something the microcontroller understands (enables programming).
+4. Digital Pins – Use digital logic (0 or 1, LOW/HIGH), good for buttons or turning LEDs on/off.
+5. Analog Pins – Can read analog values from 0–1023.
+6. 5V / 3.3V Pins – Used to power other components.
+7. GND (Ground) – Used to complete a circuit (0 volts).
+8. VIN (Voltage In) – Where you can connect an external power supply.
+
+---
+
+### ⌨️ Writing and Uploading Code
+The Arduino editor includes four main areas:
+
+<ImageWithCaption
+  src="/img/doc/course1/lesson2/ide-components.png"
+  caption="ផ្នែកសំខាន់ៗនៃ Arduino IDE"
+  scale={1.3}
+/>
+
+1. Toolbar – Buttons to verify/upload code, open/save files, and access Serial Monitor.
+2. Message Area – Shows messages, errors, and status updates.
+3. Text Editor – Where you write your code (sketch).
+4. Console – Displays program output, error messages, etc.
+The bottom-right shows the selected board and communication port.
+
+---
+
+### 🧪 Let’s Try Uploading a Program
+1. Connect your Arduino board to your computer.
+2. Select the correct board in: Tools > Board > Arduino AVR Boards > [Your Board]
+    - If your board isn’t listed, go to Tools > Board > Boards Manager to install it.
+3. Select the correct port: Tools > Port
+
+4. Open an example sketch: File > Examples > 01.Basics > Blink
+5. Click the upload arrow (top left corner) to upload the sketch.
+    - Don’t disconnect the board while uploading.
+    - Wait for the message “Done uploading.”
+
+<YouTube videoId="N_MvTP_zgh8" title="My Arduino Demo" /> <br />

@@ -1,0 +1,133 @@
+---
+id: crs1mdl1lsn3
+title: Lesson 3 Introduction to C++ Programming
+slug: /crs1mdl1lsn3
+---
+
+### 🧠 What is a Library?
+A library is like a toolbox 🧰 filled with ready-made code that helps you build your program faster and easier.
+Instead of writing everything from scratch, you use tools that are already made — like:
+- ✅ Functions – reusable blocks of code
+- ✅ Classes – blueprints for creating objects
+- ✅ Constants – fixed values
+- ✅ Predefined routines – commonly used tasks
+
+### 👍 Benefits of Using Libraries:
+Saves time and effort
+- Fewer bugs (already tested)
+- Makes your code shorter and easier to read
+- Adds advanced features easily (like controlling sensors or displays)
+
+🔧 Example: Using the Servo Library to Control a Servo Motor
+```cpp
+#include <Servo.h>  // ✅ Include the Servo library
+
+Servo myServo;      // ✅ Create a Servo object
+
+void setup() {
+  myServo.attach(9);  // ✅ Attach servo to digital pin 9
+}
+
+void loop() {
+  myServo.write(0);    // Move to 0 degrees
+  delay(1000);         // Wait 1 second
+  myServo.write(90);   // Move to 90 degrees
+  delay(1000);         // Wait 1 second
+  myServo.write(180);  // Move to 180 degrees
+  delay(1000);         // Wait 1 second
+}
+
+```
+---
+
+### 🔧 What is a Function?
+A function is a small block of code that does a specific job.
+Instead of repeating code many times, you write it once as a function and just call it when needed.
+#### Why Use Functions?
+- 🔁 Reusability – one function, used many times
+- 🧼 Organization – split large code into small, readable parts
+- 🐞 Debugging – easier to fix problems when code is modular
+
+#### ✅ Example: Using a Function to Blink an LED
+```cpp
+const int ledPin = 13;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+// 🔧 This is a custom function to blink the LED
+void blinkLED(int duration) {
+  digitalWrite(ledPin, HIGH);  // Turn LED ON
+  delay(duration);             // Wait
+  digitalWrite(ledPin, LOW);   // Turn LED OFF
+  delay(duration);             // Wait
+}
+
+void loop() {
+  blinkLED(500);  // Call the function with 500ms delay
+}
+
+```
+---
+
+### 📦 What is a Variable?
+A variable is like a box used to store a value.
+You give the box a name, and you can use or change what’s inside during your program.
+
+#### Example:
+```cpp
+
+int score = 10;
+- score → the box name (variable)
+- 10 → the value inside the box
+- int → data type (means it's a whole number)
+
+```
+
+### 🧱 Core Components of a Programming Language
+Every programming language (including C++ for Arduino) uses the following parts:
+1. Variables – Store values
+2. Data Types – Define the kind of data (number, text, etc.)
+3. Operators – Do calculations (+, -, *, etc.)
+4. Control Structures – Make decisions (e.g., if, for, while)
+5. Functions – Reusable code blocks
+6. Libraries/Modules – Extra tools to extend the language
+7. Syntax – The rules of writing the code
+8. Input/Output (I/O) – Get or display data
+
+---
+
+### 🔁 Special Functions in Arduino: setup() and loop()
+
+🧷 void setup()
+This function runs once when the Arduino is powered on or reset.
+
+Use it to:
+- Set up pin modes (input/output)
+- Start serial communication
+- Initialize sensors or libraries
+
+
+#### Example:
+```cpp
+
+void setup() {
+  pinMode(13, OUTPUT);  // Set pin 13 as output
+}
+
+```
+### 🔄 void loop()
+This function runs again and again (in a loop) after setup() is finished.
+This is where you put the main logic of your program.
+#### Example:
+```cpp
+
+void loop() {
+  digitalWrite(13, HIGH);  // Turn LED ON
+  delay(1000);             // Wait 1 second
+  digitalWrite(13, LOW);   // Turn LED OFF
+  delay(1000);             // Wait 1 second
+}
+
+```

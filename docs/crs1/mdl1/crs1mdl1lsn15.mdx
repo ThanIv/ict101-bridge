@@ -1,0 +1,115 @@
+---
+id: crs1mdl1lsn15
+title: Lesson 15 Smart Home Simulation
+slug: /crs1mdl1lsn15
+---
+
+## 🎯 Objective
+Simulate temperature and light-based automation for a smart home system.
+
+---
+
+## 🧠 Concepts Covered
+### C++ Concepts
+- switch-case – Use structured conditional logic
+- Functions – Organize tasks and improve code readability
+
+### Arduino Concepts
+- Sensors + Actuators mix – Integrate sensors with output devices
+- Environment-driven control – React to light and temperature
+
+---
+
+## 🔩 Components Required
+- Arduino Uno board
+- DHT11 (temperature & humidity sensor)
+- LDR (light sensor)
+- Servo motor
+- Relay module
+- Jumper wires
+- Breadboard
+- USB cable for programming
+
+---
+
+## 📚 Library Required
+- DHT.h
+- Servo.h
+
+
+
+## 🔌 Circuit Diagram Note
+- Connect DHT11 to digital pin 2, LDR to A0, Servo to pin 9, and relay to pin 7.
+- Make sure to power the relay module separately if needed.
+
+💻 Code Example
+```cpp
+#include <DHT.h>
+#include <Servo.h>
+
+#define DHTPIN 2
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE);
+
+Servo windowServo;
+
+const int ldrPin = A0;
+const int relayPin = 7;
+
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+  windowServo.attach(9);
+  pinMode(relayPin, OUTPUT);
+}
+
+void loop() {
+  float temp = dht.readTemperature();
+  int lightVal = analogRead(ldrPin);
+
+  Serial.print("Temp: "); Serial.print(temp); Serial.print(" C, ");
+  Serial.print("Light: "); Serial.println(lightVal);
+
+  // Control servo based on temp
+  if (temp > 28) {
+    windowServo.write(90); // open
+  } else {
+    windowServo.write(0);  // close
+  }
+
+  // Control relay based on light
+  if (lightVal < 400) {
+    digitalWrite(relayPin, HIGH); // turn on light
+  } else {
+    digitalWrite(relayPin, LOW);  // turn off light
+  }
+
+  delay(2000);
+}
+
+```
+
+## 🧾 Code Explanation
+- Reads temperature using DHT11 and light from LDR
+- Uses servo to simulate window opening
+- Relay simulates light switch based on brightness
+- Serial Monitor prints real-time data
+
+---
+
+🎥 Video Tutorial
+📁 File: smart_home_simulation.mp4
+
+---
+
+🛠️ Instructions
+1. Connect DHT11, LDR, Servo, and relay as described
+2. Upload the code
+3. Observe smart control based on temperature and light
+
+---
+
+🔁 Reflection
+- What happens if you swap the LDR and DHT pins?
+- Try adding humidity-based fan control
+

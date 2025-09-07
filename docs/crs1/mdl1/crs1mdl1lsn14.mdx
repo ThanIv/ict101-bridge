@@ -1,0 +1,109 @@
+---
+id: crs1mdl1lsn14
+title: Lesson 14 Digital Clock with Display
+slug: /crs1mdl1lsn14
+---
+
+## 🎯 Objective
+Display real time using a clock module and LCD screen.
+
+---
+
+## 🧠 Concepts Covered
+### C++ Concepts
+- structs – Group related data (like date and time)
+- Time logic – Retrieve and format current time
+
+### Arduino Concepts
+- I2C communication – Interact with RTC and LCD modules using two-wire protocol
+
+---
+
+## 🔩 Components Required
+- Arduino Uno board
+- RTC module (e.g., DS3231)
+- LCD screen (16x2 or I2C-based)
+- Jumper wires
+- Breadboard
+- USB cable for programming
+
+## 📚 Library Required
+- RTClib
+- Wire.h
+- LiquidCrystal_I2C.h (or equivalent LCD library)
+
+---
+
+## 🔌 Circuit Diagram Note
+- Connect RTC module via I2C (SDA to A4, SCL to A5).
+- Connect LCD via I2C to the same SDA and SCL lines.
+
+---
+
+💻 Code Example
+```cpp
+#include <Wire.h>
+#include <RTClib.h>
+#include <LiquidCrystal_I2C.h>
+
+RTC_DS3231 rtc;
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+void setup() {
+  Wire.begin();
+  rtc.begin();
+  lcd.begin();
+  lcd.backlight();
+
+  if (rtc.lostPower()) {
+    rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));  // Set time at upload
+  }
+}
+
+void loop() {
+  DateTime now = rtc.now();
+  lcd.setCursor(0, 0);
+  lcd.print("Time: ");
+  lcd.print(now.hour());
+  lcd.print(":");
+  lcd.print(now.minute());
+
+  lcd.setCursor(0, 1);
+  lcd.print("Date: ");
+  lcd.print(now.day());
+  lcd.print("/");
+  lcd.print(now.month());
+  lcd.print("/");
+  lcd.print(now.year());
+
+  delay(1000);
+}
+
+```
+
+---
+
+🧾 Code Explanation
+- `rtc.now()` gets current time
+- LCD shows time and date on two rows
+- If RTC lost power, it is re-initialized to upload time
+- I2C bus used to communicate with both devices
+
+---
+
+🎥 Video Tutorial
+📁 File: digital_clock_display.mp4
+
+---
+
+## 🛠️ Instructions
+1. Connect RTC and LCD to I2C pins
+2. Upload the code
+3. Watch time and date update on the LCD every second
+
+---
+
+🔁 Reflection
+- How would you show seconds?
+- Can you update the time manually?
+

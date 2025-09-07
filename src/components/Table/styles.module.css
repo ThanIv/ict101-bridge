@@ -1,0 +1,43 @@
+.features {
+  padding: 2rem 0;
+}
+
+.contentTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.contentLink {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.courseLink:hover {
+  text-decoration: underline;
+}
+
+.desciptionList {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.paginationButton {
+  margin: 0 0.5rem;
+}
+
+.pageInfo {
+  margin: 0 1rem;
+}
+
+/* New styling for action button */
+.actionButton {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}

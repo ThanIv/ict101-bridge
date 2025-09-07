@@ -1,0 +1,80 @@
+---
+id: crs1mdl1lsn8
+title: Lesson 8 Buzzer Music Player
+slug: /crs1mdl1lsn8
+---
+
+## 🎯 Objective
+Play tunes using a piezo buzzer.
+
+---
+
+## 🧠 Concepts Covered
+
+### C++ Concepts
+- for loop – Used to repeat tones
+- Arrays – Store tone frequencies and durations
+
+### Arduino Concepts
+- tone() – Generates sound signals on a pin
+- digital output – Activates the buzzer with sound waves
+
+---
+
+## 🔩 Components Required
+- Arduino Uno board
+- Piezo Buzzer
+- Jumper wires
+- Breadboard (optional)
+- USB cable for programming
+
+---
+
+## 🔌 Circuit Diagram Note
+Connect one leg of the piezo buzzer to pin 8 and the other to GND. Use a breadboard for easy placement.
+
+---
+
+## 💻 Code Example
+
+```cpp
+int melody[] = {262, 294, 330, 349, 392, 440, 494, 523};
+int noteDuration = 300;
+
+void setup() {
+  for (int i = 0; i < 8; i++) {
+    tone(8, melody[i], noteDuration);
+    delay(noteDuration + 50);
+  }
+}
+
+void loop() {
+  // Nothing here
+}
+```
+
+---
+
+## 🧾 Code Explanation
+- `melody[]` → Array of note frequencies
+- `tone(pin, frequency, duration)` → Plays tone on pin
+- `delay()` → Creates gap between notes
+- Loop plays 8 notes in sequence
+
+---
+
+## 🎥 Video Tutorial
+📁 **File:** `buzzer_music_player.mp4`
+
+---
+
+## 🛠️ Instructions
+1. Connect the piezo buzzer to pin 8 and GND
+2. Upload the code using Arduino IDE
+3. Listen as the buzzer plays a short melody!
+
+---
+
+## 🔁 Reflection
+- What happens if you change the `noteDuration`?
+- Try adding more notes or changing the melody!

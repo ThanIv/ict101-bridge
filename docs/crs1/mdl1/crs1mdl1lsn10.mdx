@@ -1,0 +1,92 @@
+---
+id: crs1mdl1lsn10
+title: Lesson 10 Servo Motor Control
+slug: /crs1mdl1lsn10
+---
+
+## 🎯 Objective
+Control angle of servo motor using Arduino.
+
+---
+
+## 🧠 Concepts Covered
+
+### C++ Concepts
+- Object instantiation – Create servo object from class
+- Function calls – Use `write()` method to set angle
+
+### Arduino Concepts
+- PWM Control – Use PWM signal to control motor position
+
+---
+
+## 🔩 Components Required
+- Arduino Uno board
+- Servo motor
+- Jumper wires
+- Breadboard (optional)
+- USB cable for programming
+
+---
+
+## 📚 Library Required
+- Servo.h
+
+---
+
+## 🔌 Circuit Diagram Note
+Connect the servo motor:
+- Red wire to 5V
+- Black/Brown wire to GND
+- Yellow/White wire (signal) to pin 9
+
+---
+
+## 💻 Code Example
+
+```cpp
+#include <Servo.h>
+
+Servo myServo;
+
+void setup() {
+  myServo.attach(9);  // Attach servo to pin 9
+}
+
+void loop() {
+  for (int angle = 0; angle <= 180; angle += 1) {
+    myServo.write(angle);
+    delay(15);
+  }
+  for (int angle = 180; angle >= 0; angle -= 1) {
+    myServo.write(angle);
+    delay(15);
+  }
+}
+```
+
+---
+
+## 🧾 Code Explanation
+- `Servo myServo;` creates a servo object
+- `attach(9)` sets the signal pin
+- `write(angle)` sets the servo to desired angle
+- Loops sweep the servo back and forth
+
+---
+
+## 🎥 Video Tutorial
+📁 **File:** `servo_motor_control.mp4`
+
+---
+
+## 🛠️ Instructions
+1. Connect the servo motor to 5V, GND, and pin 9
+2. Upload the code using Arduino IDE
+3. Watch the servo sweep back and forth from 0° to 180°
+
+---
+
+## 🔁 Reflection
+- What happens if you increase the `delay()` value?
+- Try using other angles like 45° or 90°

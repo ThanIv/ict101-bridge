@@ -1,0 +1,139 @@
+---
+id: crs1mdl1lsn16
+title: Lesson 16 Line Following Robot
+slug: /crs1mdl1lsn16
+---
+
+## 🎯 Objective
+Make a robot follow a black line using sensor-based logic and motor control.
+
+---
+
+## 🧠 Concepts Covered
+### C++ Concepts
+- Logic – Make decisions using sensor input
+- Conditions – Apply if, else if, else
+- Loops – Continuously check and respond to input
+
+### Arduino Concepts
+- Sensor-based control – React to IR sensor values
+- Motor driver – Use L298N or motor driver shield for movement
+
+---
+
+## 🔩 Components Required
+- Arduino Uno board
+- IR sensors (2 or 3 for better accuracy)
+- L298N motor driver module or AFMotor shield
+- DC motors with wheels
+- Robot chassis
+- Power supply (battery)
+- Jumper wires
+
+---
+
+## 📚 Library Required
+AFMotor or equivalent motor control library (if using Adafruit shield)
+
+---
+
+## 🔌 Circuit Diagram Note
+- IR sensors detect the black line and output signals to digital pins.
+- Motor driver module controls direction and speed of motors via digital/PWM pins.
+
+---
+
+## 💻 Code Example
+
+```cpp
+#define leftSensor A0
+#define rightSensor A1
+
+#define ENA 9
+#define IN1 8
+#define IN2 7
+#define IN3 6
+#define IN4 5
+#define ENB 10
+
+void setup() {
+  pinMode(leftSensor, INPUT);
+  pinMode(rightSensor, INPUT);
+  pinMode(ENA, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+  pinMode(ENB, OUTPUT);
+}
+
+void loop() {
+  int left = digitalRead(leftSensor);
+  int right = digitalRead(rightSensor);
+
+  if (left == LOW && right == LOW) {
+    forward();
+  } else if (left == LOW && right == HIGH) {
+    turnLeft();
+  } else if (left == HIGH && right == LOW) {
+    turnRight();
+  } else {
+    stopMotors();
+  }
+}
+
+void forward() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+void turnLeft() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+void turnRight() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}
+
+void stopMotors() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}
+
+```
+
+## 🧾 Code Explanation
+- IR sensors detect black (LOW) or white (HIGH) surface
+- Based on input, the robot turns, goes straight, or stops
+- L298N motor driver used to control motor direction
+
+---
+
+## 🎥 Video Tutorial
+📁 File: line_following_robot.mp4
+
+---
+
+## 🛠️ Instructions
+
+1. Assemble robot chassis with motors and wheels
+2. Mount IR sensors underneath
+3. Connect to motor driver and Arduino
+4. Upload code and test on black line track
+
+---
+
+🔁 Reflection
+- What happens if you use 3 IR sensors?
+- How can you adjust for sharper curves?
+

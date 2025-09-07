@@ -1,0 +1,88 @@
+---
+id: crs1mdl1lsn6
+title: Lesson 6 Serial Monitor Temp Log
+slug: /crs1mdl1lsn6
+---
+
+### 🎯 Objective
+Display sensor readings in Serial Monitor.
+
+---
+
+## 🧠 Concepts Covered
+### C++ Concepts
+- `Serial.print()` – Used to print values to the Serial Monitor
+- Variables – Store sensor readings and data
+
+### Arduino Concepts
+- Analog Input – Reading analog signals from sensors
+- Serial Communication – Sending data to the computer via USB
+
+---
+
+## 🔩 Components Required
+- Arduino Uno board
+- Temperature sensor (e.g. LM35)
+- Jumper wires
+- Breadboard (optional)
+- USB cable for programming
+
+---
+
+## 🔌 Circuit Diagram Note
+Connect the LM35 temperature sensor:
+- VCC to 5V on Arduino
+- GND to GND on Arduino
+- Output pin to A0 (Analog 0)
+
+---
+
+## 💻 Code Example
+
+```cpp
+int sensorPin = A0;  // Analog input pin for temperature sensor
+int sensorValue = 0;
+
+void setup() {
+  Serial.begin(9600);  // Start serial communication
+}
+
+void loop() {
+  sensorValue = analogRead(sensorPin);  // Read sensor value
+  float voltage = sensorValue * (5.0 / 1023.0);  // Convert to voltage
+  float temperatureC = voltage * 100;  // Convert voltage to Celsius
+
+  Serial.print("Temperature: ");
+  Serial.print(temperatureC);
+  Serial.println(" °C");
+
+  delay(1000);  // Delay for 1 second
+}
+```
+
+---
+
+## 🧾 Code Explanation
+- `analogRead(sensorPin);` → Reads the analog value from LM35.
+- `Serial.begin(9600);` → Initializes serial communication.
+- `Serial.print();` → Outputs temperature to Serial Monitor.
+- `delay(1000);` → Waits 1 second before next reading.
+
+---
+
+## 🎥 Video Tutorial
+📁 File: temp_log_serial.mp4
+
+---
+
+## 🛠️ Instructions
+1. Connect the LM35 sensor to the Arduino.
+2. Upload the code using Arduino IDE.
+3. Open Serial Monitor (Tools > Serial Monitor) to see readings.
+4. Watch temperature values update every second.
+
+---
+
+🔁 Reflection
+- What happens if you use delay(500) instead of delay(1000)?
+- How accurate is the LM35 in your environment?

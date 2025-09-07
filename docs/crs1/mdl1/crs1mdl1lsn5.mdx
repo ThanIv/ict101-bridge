@@ -1,0 +1,87 @@
+---
+id: crs1mdl1lsn5
+title: Lesson 5 LED Pattern
+slug: /crs1mdl1lsn5
+---
+
+## 🎯 Objective
+Create patterns using multiple LEDs by learning how to control multiple digital outputs with loops and arrays.
+
+---
+
+## 🧠 Concepts Covered
+
+### C++ Concepts
+- for loop – Used to repeat actions for multiple items
+- Arrays – Used to store multiple pin numbers or values
+
+### Arduino Concepts
+- Digital Output – Controlling multiple pins (HIGH/LOW)
+- Timing Control – Managing delays between LED actions
+
+---
+
+## 🔩 Components Required
+- Arduino Uno board
+- 3–5 × LEDs
+- 3–5 × 220Ω Resistors
+- Breadboard
+- Jumper wires
+- USB cable for programming
+
+---
+
+## 🔌 Circuit Diagram Note
+Place the LEDs in a row on the breadboard. Each LED’s anode connects to a separate digital pin via a resistor. All cathodes connect to GND.
+
+---
+
+## 💻 Code Example
+
+```cpp
+int ledPins[] = {2, 3, 4, 5, 6};  // Array of LED pins
+
+void setup() {
+  for (int i = 0; i < 5; i++) {
+    pinMode(ledPins[i], OUTPUT);  // Set all pins as outputs
+  }
+}
+
+void loop() {
+  for (int i = 0; i < 5; i++) {
+    digitalWrite(ledPins[i], HIGH);  // Turn on one LED
+    delay(200);                      // Wait
+    digitalWrite(ledPins[i], LOW);   // Turn off the LED
+  }
+}
+```
+
+---
+
+## 🧾 Code Explanation
+- `int ledPins[]` → Stores the pin numbers used for LEDs.
+- `for (int i = 0; i < 5; i++)` → Loops through each LED.
+- `pinMode(..., OUTPUT)` → Sets each pin as output.
+- `digitalWrite(..., HIGH/LOW)` → Turns each LED on and off.
+- `delay(200)` → Adds delay between each LED blink to create a pattern.
+
+---
+
+## 🎥 Video Tutorial
+📁 **File:** `led_pattern.mp4`
+
+---
+
+## 🛠️ Instructions
+1. Connect 3–5 LEDs to the breadboard.
+2. Attach resistors between each LED anode and an Arduino digital pin.
+3. Connect all cathodes to GND.
+4. Connect the Arduino to your computer.
+5. Upload the code using Arduino IDE.
+6. Watch the LEDs blink in sequence!
+
+---
+
+## 🔁 Reflection
+- What happens if you reverse the LED pin sequence in the array?
+- What if you change the delay to `100` or `500`?

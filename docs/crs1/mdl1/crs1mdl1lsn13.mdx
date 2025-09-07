@@ -1,0 +1,107 @@
+---
+id: crs1mdl1lsn13
+title: Lesson 13 Object-Oriented LED Manager
+slug: /crs1mdl1lsn13
+---
+
+## 🎯 Objective
+Use object-oriented programming (OOP) in C++ to manage LED behavior.
+
+---
+
+## 🧠 Concepts Covered
+
+### C++ Concepts
+- Class – Define custom data structure
+- Object – Create and use instances of a class
+- Methods – Encapsulate behavior in functions
+
+### Arduino Concepts
+- Encapsulation in control – Manage digital output through objects
+
+---
+
+## 🔩 Components Required
+- Arduino Uno board
+- Multiple LEDs (3–5)
+- Resistors (220Ω recommended)
+- Breadboard
+- Jumper wires
+- USB cable for programming
+
+---
+
+## 🔌 Circuit Diagram Note
+- Connect each LED with a resistor in series to digital pins (e.g., 2, 3, 4).  
+- Connect all cathodes to GND.
+
+---
+
+## 💻 Code Example
+
+```cpp
+class LED {
+  int pin;
+public:
+  LED(int p) {
+    pin = p;
+    pinMode(pin, OUTPUT);
+  }
+
+  void on() {
+    digitalWrite(pin, HIGH);
+  }
+
+  void off() {
+    digitalWrite(pin, LOW);
+  }
+
+  void blink(int delayTime) {
+    on();
+    delay(delayTime);
+    off();
+    delay(delayTime);
+  }
+};
+
+LED led1(2);
+LED led2(3);
+LED led3(4);
+
+void setup() {
+  // already initialized in constructors
+}
+
+void loop() {
+  led1.blink(300);
+  led2.blink(300);
+  led3.blink(300);
+}
+```
+
+---
+
+## 🧾 Code Explanation
+- `LED` class encapsulates control logic
+- Constructor sets the pin and pin mode
+- Methods `on()`, `off()`, and `blink()` control LED behavior
+- Three LEDs are controlled with reusable class instances
+
+---
+
+## 🎥 Video Tutorial
+📁 **File:** `oop_led_manager.mp4`
+
+---
+
+## 🛠️ Instructions
+1. Connect 3 LEDs to pins 2, 3, and 4 via resistors
+2. Upload the code
+3. Observe each LED blinking in sequence using OOP
+
+---
+
+
+## 🔁 Reflection
+- How would you add more LEDs?
+- What if you wanted each LED to blink differently?
