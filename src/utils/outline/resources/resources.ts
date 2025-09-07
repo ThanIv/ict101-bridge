@@ -8,14 +8,14 @@ export const ResourceList: CardItem[] = [
     desciption: '',
     tag: 'course',
     url: "docs/crs1mdl1lsn1",
-    imageUrl: "/img/doc/course2/course2-icon.JPG"
+    imageUrl: "/img/doc/course1/course1-icon.png"
   },
   {
     title: course2[0].label,
     desciption: '',
     tag: 'course',
     url: "docs/crs2mdl1lsn1",
-    imageUrl: "/img/doc/course1/course-icon.jpg"
+    imageUrl: "/img/doc/course2/course2-icon.JPG"
   },
   {
     title: course3[0].label,
@@ -25,3 +25,4 @@ export const ResourceList: CardItem[] = [
     imageUrl: "/img/doc/course3/course3-icon.png"
   },
 ];
+

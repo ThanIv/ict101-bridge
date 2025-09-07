@@ -9,7 +9,7 @@ const config: Config = {
   tagline: 'Bridging the Digital Divide, Empowering the Future.',
 
   customFields: {
-    about: 'អំពី ICT101 Bridge',
+    about: 'About ICT101 Bridge',
       aboutDescription: [
     "ICT101 Bridge is a grassroots education initiative committed to bridging Cambodia’s digital divide by empowering teachers and students with future-ready digital skills.",
     "We believe that technology, when paired with strong teaching and inclusive resources, can transform classrooms into spaces of creativity, problem-solving, and innovation.",
